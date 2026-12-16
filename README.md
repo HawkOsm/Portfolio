@@ -1,10 +1,10 @@
 <div align="center">
 
-# osmansahinguler.com
+# osmansahinguler.vercel.app
 
 **Personal portfolio of Osman Şahin Güler** — Software Engineering student at Yaşar University — Backend & MLOps.
 
-[![Live site](https://img.shields.io/badge/live-osmansahinguler.com-5EE6C4?style=flat-square&labelColor=0C0D0E)](https://osmansahinguler.com)
+[![Live site](https://img.shields.io/badge/live-osmansahinguler.vercel.app-5EE6C4?style=flat-square&labelColor=0C0D0E)](https://osmansahinguler.vercel.app)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=0C0D0E)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white&labelColor=0C0D0E)](https://vite.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=0C0D0E)](https://tailwindcss.com)
@@ -23,7 +23,7 @@ my projects (autonomous UAV, Linux tooling, a project-management platform, an er
 an RSVP reader), education, experience, certificates and a downloadable CV, with a contact form
 that needs no backend.
 
-**Live:** [osmansahinguler.com](https://osmansahinguler.com)
+**Live:** [osmansahinguler.vercel.app](https://osmansahinguler.vercel.app)
 
 ## Features
 
