@@ -4,7 +4,6 @@ import { useRef, useState } from 'react';
 import useAlert from '../hooks/useAlert.js';
 import Alert from '../components/Alert.jsx';
 import Footer from '../sections/Footer.jsx';
-import { CV_PATH } from '../constants/index.js';
 
 const EMAIL = 'osmansahinguler@gmail.com';
 
@@ -20,7 +19,6 @@ const contactRows = [
     { href: `mailto:${EMAIL}`, label: EMAIL, tag: 'Email' },
     { href: 'https://github.com/HawkOsm', label: 'github.com/HawkOsm', tag: 'GitHub', external: true },
     { href: 'https://www.linkedin.com/in/osman-sahin-guler/', label: 'in/osman-sahin-guler', tag: 'LinkedIn', external: true },
-    { href: CV_PATH, label: 'Download my résumé', tag: 'CV', download: true },
 ];
 
 const Contact = () => {
@@ -93,7 +91,6 @@ const Contact = () => {
                                 href={row.href}
                                 target={row.external ? '_blank' : undefined}
                                 rel={row.external ? 'noopener noreferrer' : undefined}
-                                download={row.download || undefined}
                                 className="flex justify-between items-center gap-5 py-5 border-b border-line hover:text-accent transition-colors"
                             >
                                 <span className="text-base">{row.label}</span>

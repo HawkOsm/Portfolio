@@ -253,5 +253,3 @@ export const socials = [
     { name: 'LinkedIn', href: 'https://www.linkedin.com/in/osman-sahin-guler/' },
     { name: 'Email', href: 'mailto:osmansahinguler@gmail.com' },
 ];
-
-export const CV_PATH = '/assets/Osman_Sahin_Guler_CV.pdf';

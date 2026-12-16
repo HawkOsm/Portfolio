@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link, useRouter } from '../router.jsx';
-import { CV_PATH } from '../constants/index.js';
 
 const navLinks = [
     { name: 'Home', href: '/' },
@@ -24,15 +23,6 @@ const NavItems = ({ pathname, onLinkClick }) => (
                 </Link>
             </li>
         ))}
-        <li className="max-sm:w-full max-sm:mt-2">
-            <a
-                href={CV_PATH}
-                download
-                className="block text-[13px] font-medium text-accent border border-accent rounded-full px-[18px] py-[9px] text-center hover:bg-accent/10 transition-colors whitespace-nowrap"
-            >
-                Request CV
-            </a>
-        </li>
     </ul>
 );
 

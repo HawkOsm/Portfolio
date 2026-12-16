@@ -20,7 +20,7 @@
 
 A dark, detection-HUD identity built from scratch — no template, no UI kit. The site covers
 my projects (autonomous UAV, Linux tooling, a project-management platform, an error logger,
-an RSVP reader), education, experience, certificates and a downloadable CV, with a contact form
+an RSVP reader), education, experience and certificates, with a contact form
 that needs no backend.
 
 **Live:** [osmansahinguler.vercel.app](https://osmansahinguler.vercel.app)
@@ -33,7 +33,7 @@ that needs no backend.
   A wheel tick past the hero glides to the next section; trackpad and touch scrolling are untouched.
 - **Scroll-reveal motion** via a small `IntersectionObserver` hook. Everything respects
   `prefers-reduced-motion` (rain pauses, hero snap is disabled).
-- **Certificates gallery**, project case studies (problem / what was built / stack) and CV download.
+- **Certificates gallery** and project case studies (problem / what was built / stack).
 - **Contact form** via EmailJS; without keys it degrades gracefully and shows the direct email address.
 - **No heavy dependencies** — no router, animation or canvas library.
 
@@ -83,7 +83,7 @@ src/
 ├── test/           Vitest setup and the contact-form test
 └── router.jsx      History-API router (Link, useRouter, RouterProvider)
 scripts/            content-refresh.mjs, used by the monthly workflow
-public/assets/      Icons, project images, certificates, portrait, CV PDF
+public/assets/      Icons, project images, certificates, portrait
 ```
 
 ## Editing content
@@ -124,5 +124,5 @@ socials, HUD values. Edit it without touching components.
 
 ## License
 
-Code is [MIT licensed](LICENSE). The content — text, CV, images and personal branding — is
+Code is [MIT licensed](LICENSE). The content — text, images and personal branding — is
 © Osman Şahin Güler and not covered by the license.
