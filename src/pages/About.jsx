@@ -11,7 +11,7 @@ const About = () => {
 
     return (
         <>
-            <section className="container-site py-16 md:py-24 border-b border-line grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
+            <section data-section="about-intro" className="container-site py-16 md:py-24 border-b border-line grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
                 <Reveal>
                     <img
                         src="/assets/portrait.png"
@@ -58,7 +58,7 @@ const About = () => {
                 </Reveal>
             </section>
 
-            <section id="education" className="container-site py-14 md:py-18 border-b border-line grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] gap-8 md:gap-16">
+            <section id="education" data-section="about-education" className="container-site py-14 md:py-18 border-b border-line grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] gap-8 md:gap-16">
                 <Reveal>
                     <h2 className="font-display font-semibold text-[clamp(1.4rem,2.4vw,2rem)] tracking-[-0.02em]">Education</h2>
                 </Reveal>
@@ -75,7 +75,7 @@ const About = () => {
                 </Reveal>
             </section>
 
-            <section id="experience" className="container-site py-14 md:py-18 border-b border-line grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] gap-8 md:gap-16">
+            <section id="experience" data-section="about-experience" className="container-site py-14 md:py-18 border-b border-line grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] gap-8 md:gap-16">
                 <Reveal>
                     <h2 className="font-display font-semibold text-[clamp(1.4rem,2.4vw,2rem)] tracking-[-0.02em] md:sticky md:top-24 self-start">
                         Experience
@@ -106,14 +106,14 @@ const About = () => {
                 </div>
             </section>
 
-            <section id="certificates" className="container-site py-14 md:py-18 border-b border-line grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] gap-8 md:gap-16">
+            <section id="certificates" data-section="about-certificates" className="container-site py-14 md:py-18 border-b border-line grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] gap-8 md:gap-16">
                 <Reveal>
                     <h2 className="font-display font-semibold text-[clamp(1.4rem,2.4vw,2rem)] tracking-[-0.02em]">Certificates</h2>
                 </Reveal>
                 <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
                     {certificates.map((cert, i) => (
                         <Reveal key={cert.id} delay={i * 40}>
-                            <button type="button" onClick={() => setActiveCertId(cert.id)} className="card p-3.5 w-full h-full text-left">
+                            <button type="button" data-track={`cert:${cert.title}`} onClick={() => setActiveCertId(cert.id)} className="card p-3.5 w-full h-full text-left">
                                 <img
                                     src={cert.image}
                                     alt={cert.title}
@@ -130,7 +130,7 @@ const About = () => {
                 </div>
             </section>
 
-            <section id="skills" className="container-site py-14 md:py-18 border-b border-line grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] gap-8 md:gap-16">
+            <section id="skills" data-section="about-skills" className="container-site py-14 md:py-18 border-b border-line grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] gap-8 md:gap-16">
                 <Reveal>
                     <h2 className="font-display font-semibold text-[clamp(1.4rem,2.4vw,2rem)] tracking-[-0.02em]">What I work with</h2>
                 </Reveal>
@@ -148,7 +148,7 @@ const About = () => {
                 </div>
             </section>
 
-            <section className="container-site py-16 md:py-24 grid sm:grid-cols-[minmax(0,1fr)_auto] gap-10 items-center">
+            <section data-section="about-cta" className="container-site py-16 md:py-24 grid sm:grid-cols-[minmax(0,1fr)_auto] gap-10 items-center">
                 <Reveal>
                     <h2
                         className="font-display font-bold tracking-[-0.03em] leading-[1.05] max-w-[20ch]"

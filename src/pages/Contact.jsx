@@ -70,7 +70,7 @@ const Contact = () => {
         <>
             {alert.show && <Alert {...alert} />}
 
-            <section className="container-site py-16 md:py-24 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+            <section data-section="contact-main" className="container-site py-16 md:py-24 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
                 <div>
                     <p className="eyebrow mb-6">Contact</p>
                     <h1

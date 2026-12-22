@@ -157,12 +157,13 @@ const Projects = () => {
 
     return (
         <>
-            <section className="container-site py-14 md:py-20">
+            <section data-section="projects-list" className="container-site py-14 md:py-20">
                 <div className="grid sm:grid-cols-2 gap-5 md:gap-7">
                     {projects.map((p) => (
                         <Reveal key={p.id}>
                             <button
                                 type="button"
+                                data-track={`project:${p.title}`}
                                 onClick={() => setActiveId(p.id)}
                                 className="card w-full h-full text-left p-6 md:p-7 group"
                             >

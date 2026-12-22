@@ -23,7 +23,7 @@ const Home = () => {
 
     return (
         <>
-            <section ref={heroRef} className="relative overflow-hidden border-b border-line bg-ink">
+            <section data-section="home-hero" ref={heroRef} className="relative overflow-hidden border-b border-line bg-ink">
                 <MatrixRain className="absolute inset-0 w-full h-full block" />
                 <div
                     aria-hidden="true"
@@ -108,6 +108,7 @@ const Home = () => {
 
             <section
                 id="education"
+                data-section="home-education"
                 ref={educationRef}
                 className="container-site py-16 md:py-20 border-b border-line grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] gap-10 md:gap-16 items-start"
             >
@@ -139,7 +140,7 @@ const Home = () => {
                 </Reveal>
             </section>
 
-            <section id="work">
+            <section id="work" data-section="home-work">
                 <Reveal className="flex justify-between items-baseline gap-6 container-site pt-16 md:pt-20 pb-6 flex-wrap">
                     <h2 className="font-display font-semibold text-[clamp(1.7rem,3.6vw,3rem)] tracking-[-0.03em] whitespace-nowrap">
                         Selected work
@@ -175,6 +176,7 @@ const Home = () => {
 
             <section
                 id="log"
+                data-section="home-log"
                 className="container-site py-16 md:py-20 border-b border-line grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] gap-10 md:gap-16"
             >
                 <Reveal>
@@ -201,7 +203,7 @@ const Home = () => {
                 </div>
             </section>
 
-            <section className="relative overflow-hidden py-16 md:py-32 container-site text-center">
+            <section data-section="home-cta" className="relative overflow-hidden py-16 md:py-32 container-site text-center">
                 <div
                     aria-hidden="true"
                     className="absolute left-1/2 -translate-x-1/2 pointer-events-none"

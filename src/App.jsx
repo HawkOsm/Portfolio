@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
+import { startTracking } from './lib/track.js';
 import { RouterProvider, useRouter } from './router.jsx';
 import AnnouncementBar from './sections/AnnouncementBar.jsx';
 import Navbar from './sections/Navbar.jsx';
@@ -15,15 +17,19 @@ const Routes = () => {
     return <Page />;
 };
 
-const App = () => (
-    <RouterProvider>
-        <main>
-            <AnnouncementBar />
-            <Navbar />
-            <Routes />
-        </main>
-        <Analytics />
-    </RouterProvider>
-);
+const App = () => {
+    useEffect(() => startTracking(), []);
+
+    return (
+        <RouterProvider>
+            <main>
+                <AnnouncementBar />
+                <Navbar />
+                <Routes />
+            </main>
+            <Analytics />
+        </RouterProvider>
+    );
+};
 
 export default App;

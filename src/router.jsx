@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { trackPageview } from './lib/track.js';
 
 const RouterContext = createContext(null);
 
@@ -23,6 +24,10 @@ export const RouterProvider = ({ children }) => {
             window.scrollTo(0, 0);
         }
     }, [location]);
+
+    useEffect(() => {
+        trackPageview(location.pathname);
+    }, [location.pathname]);
 
     const navigate = (href) => {
         const url = new URL(href, window.location.origin);
