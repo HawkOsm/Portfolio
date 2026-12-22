@@ -8,10 +8,12 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "stats": "node scripts/stats.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/vite": "^4.3.2",
     "@vercel/analytics": "^2.0.1",
     "react": "^19.2.7",
