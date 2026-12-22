@@ -14,7 +14,7 @@
 
 ## Contents
 
-[About](#about) · [Features](#features) · [Tech stack](#tech-stack) · [Getting started](#getting-started) · [Project structure](#project-structure) · [Editing content](#editing-content) · [Design system](#design-system) · [Deployment & automation](#deployment--automation) · [License](#license)
+[About](#about) · [Features](#features) · [Tech stack](#tech-stack) · [Getting started](#getting-started) · [Project structure](#project-structure) · [Editing content](#editing-content) · [Design system](#design-system) · [Analytics](#analytics) · [Deployment & automation](#deployment--automation) · [License](#license)
 
 ## About
 
@@ -35,6 +35,8 @@ that needs no backend.
   `prefers-reduced-motion` (rain pauses, hero snap is disabled).
 - **Certificates gallery** and project case studies (problem / what was built / stack).
 - **Contact form** via EmailJS; without keys it degrades gracefully and shows the direct email address.
+- **Privacy-friendly analytics** — cookieless click and scroll tracking into my own Neon
+  database, off for Do Not Track and `?notrack` (see [Analytics](#analytics)).
 - **No heavy dependencies** — no router, animation or canvas library.
 
 ## Tech stack
@@ -44,6 +46,7 @@ that needs no backend.
 | Framework | [React 19](https://react.dev) · [Vite](https://vite.dev) |
 | Styling | [Tailwind CSS v4](https://tailwindcss.com) with design tokens in `src/index.css` |
 | Contact | [EmailJS](https://www.emailjs.com) |
+| Analytics | [Neon](https://neon.com) Postgres + a Vercel function (`api/track.js`) |
 | Quality | [Vitest](https://vitest.dev) + Testing Library · ESLint |
 | Hosting | [Vercel](https://vercel.com) |
 
@@ -67,22 +70,28 @@ npm run dev        # http://localhost:5173
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | ESLint |
 | `npm test` | Vitest, single run |
+| `npm run stats` | Print click, scroll and bounce stats from the analytics database |
 
 **Environment variables** — the contact form needs three EmailJS keys. Copy `.env.example`
-to `.env.local` and fill them in.
+to `.env.local` and fill them in. `DATABASE_URL` is only needed locally for `npm run stats`
+(see [Analytics](#analytics)).
 
 ## Project structure
 
 ```
+api/
+├── track.js        Vercel function: validates and stores analytics events
+└── _lib/           validate.js — shape and length checks for incoming batches
 src/
 ├── pages/          Home, About, Projects, Contact — one file per route
 ├── sections/       AnnouncementBar, Navbar, Footer — shared across every page
 ├── components/     MatrixRain, Reveal, Alert, TechBadge
 ├── constants/      All site content in one file
 ├── hooks/          useInView, useAlert, useHeroSnap
-├── test/           Vitest setup and the contact-form test
+├── lib/            track.js — client-side analytics (batching, sendBeacon)
+├── test/           Vitest setup, the contact-form test and the analytics tests
 └── router.jsx      History-API router (Link, useRouter, RouterProvider)
-scripts/            content-refresh.mjs, used by the monthly workflow
+scripts/            content-refresh.mjs (monthly workflow), stats.mjs + stats-lib.mjs (`npm run stats`), schema.sql
 public/assets/      Icons, project images, certificates, portrait
 ```
 
@@ -111,6 +120,49 @@ socials, HUD values. Edit it without touching components.
 **Type:** [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) (display) ·
 [Inter](https://fonts.google.com/specimen/Inter) (body) ·
 [Spline Sans Mono](https://fonts.google.com/specimen/Spline+Sans+Mono) (HUD labels)
+
+## Analytics
+
+The site records a few anonymous events so I can see which projects and sections get
+attention. The tracker sets no cookies and loads no third-party scripts.
+
+**What is logged**
+
+- Page views.
+- Clicks: a short label (button text or a `data-track` value) and, for links, the `href`.
+- Which page sections scrolled into view, once per page view.
+- On leaving a page: seconds spent on it and the deepest section reached.
+
+Events are batched and sent with `navigator.sendBeacon` (falling back to `fetch` with `keepalive`) to `/api/track`, a Vercel function
+that stores them in a Neon Postgres table `events` (schema in `scripts/schema.sql`).
+
+**What is not logged** — the events table stores no IP address, user agent, cookie or fingerprint.
+A random visit id lives in `sessionStorage` and is gone when the tab closes. The site also runs
+Vercel's own page-view analytics (`@vercel/analytics`), which the opt-outs below do not control.
+
+**Opting out** — tracking is off in dev builds, when the browser sends Do Not Track, and in any
+browser where you have opened a page with `?notrack` (it stores `localStorage.notrack = '1'`).
+
+**Reading the results**
+
+```bash
+npm run stats              # last 30 days
+npm run stats -- --days 7  # last 7 days
+```
+
+It prints top clicks, section reach (sections nobody saw are marked `NEVER SEEN`), bounce rate
+and exit sections. A bounce is a visit with exactly one page view, no clicks and at most one
+section seen.
+
+**Setup**
+
+1. In Vercel, open the project, then Storage, and add Neon (free tier). This sets
+   `DATABASE_URL` on the project.
+2. Run `scripts/schema.sql` once in the Neon SQL editor.
+3. For `npm run stats`, run `vercel env pull .env.local` to get `DATABASE_URL` locally.
+
+`/api/track` only accepts same-origin POSTs and `vite dev` does not serve `/api`, so check it
+end to end on a Vercel deployment.
 
 ## Deployment & automation
 
