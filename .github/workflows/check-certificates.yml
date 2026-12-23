@@ -1,0 +1,29 @@
+name: Certificate links
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays, 09:00 Istanbul
+  push:
+    branches: [main]
+    paths:
+      - src/constants/index.js
+      - scripts/check-certificates.mjs
+      - .github/workflows/check-certificates.yml
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Open every certificate link
+        run: node scripts/check-certificates.mjs
