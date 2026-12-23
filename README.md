@@ -202,5 +202,6 @@ end to end on a Vercel deployment.
 
 ## License
 
-Code is [MIT licensed](LICENSE). The content — text, images and personal branding — is
-© Osman Şahin Güler and not covered by the license.
+The [MIT license](LICENSE) covers the code only. The text, my photo, the certificates and the other
+images in `public/assets`, and my personal branding are © Osman Şahin Güler. Please don't reuse them.
+The logos in `public/assets/icons` belong to their owners.
