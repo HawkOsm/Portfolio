@@ -25,3 +25,11 @@ dist-ssr
 .vercel
 .env*
 !.env.example
+
+# Superpowers workflow scratch (plans' ledgers, reports, review diffs)
+.superpowers
+
+# Local only: Claude settings, planning notes and design reviews
+.claude
+docs/superpowers
+.jury
