@@ -149,21 +149,17 @@ describe('section reach clamp', () => {
 })
 
 describe('findKnownSections', () => {
-  it('finds the 13 real section names, excluding test files', () => {
+  it('finds the real section names, excluding test files', () => {
     const src = resolve(process.cwd(), 'src')
     expect(findKnownSections(src)).toEqual(
       [
         'about-certificates',
-        'about-cta',
         'about-education',
         'about-experience',
         'about-intro',
         'about-skills',
         'contact-main',
-        'home-cta',
-        'home-education',
         'home-hero',
-        'home-log',
         'home-work',
         'projects-list',
       ],

@@ -1,11 +1,6 @@
 import emailjs from '@emailjs/browser';
-import { useRef, useState } from 'react';
-
-import useAlert from '../hooks/useAlert.js';
-import Alert from '../components/Alert.jsx';
-import Footer from '../sections/Footer.jsx';
-
-const EMAIL = 'osmansahinguler@gmail.com';
+import { useState } from 'react';
+import { email } from '../constants/index.js';
 
 // EmailJS client-side credentials. These are public by design (they ship in the
 // JS bundle either way) — the account is protected by EmailJS's own rate limits
@@ -15,25 +10,31 @@ const EMAILJS_SERVICE_ID = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID || 'servi
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID || 'template_0yhwu5g';
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY || 'WwERb2CbFyThOom_p';
 
-const contactRows = [
-    { href: `mailto:${EMAIL}`, label: EMAIL, tag: 'Email' },
-    { href: 'https://github.com/HawkOsm', label: 'github.com/HawkOsm', tag: 'GitHub', external: true },
-    { href: 'https://www.linkedin.com/in/osman-sahin-guler/', label: 'in/osman-sahin-guler', tag: 'LinkedIn', external: true },
+const fields = [
+    { name: 'name', label: 'Name', placeholder: 'Your name', autoComplete: 'name', required: true },
+    { name: 'email', label: 'Email', type: 'email', placeholder: 'you@company.com', autoComplete: 'email', required: true },
+    { name: 'company', label: 'Company', placeholder: 'Company or university, optional', autoComplete: 'organization' },
+    { name: 'message', label: 'Message', as: 'textarea', placeholder: 'What are you working on?', required: true },
 ];
+const emptyForm = { name: '', email: '', company: '', message: '' };
+
+// The light, the screen of a phone and the next Tab follow the focus to the answer.
+const takeFocus = (element) => element?.focus();
 
 const Contact = () => {
-    const formRef = useRef();
-    const { alert, showAlert, hideAlert } = useAlert();
+    const [form, setForm] = useState(emptyForm);
     const [loading, setLoading] = useState(false);
-    const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
+    const [answer, setAnswer] = useState(null); // 'sent' or 'failed'
 
     const handleChange = ({ target: { name, value } }) => {
         setForm({ ...form, [name]: value });
+        setAnswer(null);
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
         setLoading(true);
+        setAnswer(null);
 
         emailjs
             .send(
@@ -43,7 +44,7 @@ const Contact = () => {
                     from_name: form.name,
                     to_name: 'Osman Şahin Güler',
                     from_email: form.email,
-                    to_email: EMAIL,
+                    to_email: email,
                     company: form.company,
                     message: form.message,
                 },
@@ -52,102 +53,56 @@ const Contact = () => {
             .then(
                 () => {
                     setLoading(false);
-                    showAlert({ show: true, text: 'Message sent — I usually reply within a day.', type: 'success' });
-                    setTimeout(() => {
-                        hideAlert();
-                        setForm({ name: '', email: '', company: '', message: '' });
-                    }, 3000);
+                    setAnswer('sent');
+                    setForm(emptyForm);
                 },
                 (error) => {
                     setLoading(false);
+                    setAnswer('failed');
                     console.error(error);
-                    showAlert({ show: true, text: `Sending failed — email me directly at ${EMAIL}.`, type: 'danger' });
                 }
             );
     };
 
     return (
         <>
-            {alert.show && <Alert {...alert} />}
+            <div className="page-head">
+                <h1 className="display">Contact</h1>
+                <p>I’m open to summer 2027 internships and working student roles, in&nbsp;Izmir or remote.</p>
+            </div>
 
-            <section data-section="contact-main" className="container-site py-16 md:py-24 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
-                <div>
-                    <p className="eyebrow mb-6">Contact</p>
-                    <h1
-                        className="font-display font-bold leading-[0.96] tracking-[-0.035em] mb-6"
-                        style={{ fontSize: 'clamp(2.4rem, 6vw, 5rem)' }}
-                    >
-                        Let&apos;s build<br />something.
-                    </h1>
-                    <p className="text-muted leading-[1.75] text-base mb-11 max-w-[44ch]">
-                        Looking for an intern or junior engineer who ships real systems? I&apos;m open to
-                        remote work and internships, anywhere in the world. I usually reply within a day.
-                    </p>
-
-                    <div className="flex flex-col border-t border-line">
-                        {contactRows.map((row) => (
-                            <a
-                                key={row.tag}
-                                href={row.href}
-                                target={row.external ? '_blank' : undefined}
-                                rel={row.external ? 'noopener noreferrer' : undefined}
-                                className="flex justify-between items-center gap-5 py-5 border-b border-line hover:text-accent transition-colors"
-                            >
-                                <span className="text-base">{row.label}</span>
-                                <span className="text-[11px] tracking-[0.12em] uppercase text-faint">{row.tag}</span>
-                            </a>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="bg-panel border border-line rounded-[20px] p-6 sm:p-9 lg:sticky lg:top-24">
-                    <h2 className="font-display font-semibold text-xl tracking-[-0.01em] mb-1.5">Send a message</h2>
-                    <p className="text-muted text-sm mb-6.5">Tell me about the role or project.</p>
-
-                    <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-3.5">
-                        <input
-                            className="field-input"
-                            type="text"
-                            name="name"
-                            value={form.name}
-                            onChange={handleChange}
-                            placeholder="Your name"
-                            required
-                        />
-                        <input
-                            className="field-input"
-                            type="email"
-                            name="email"
-                            value={form.email}
-                            onChange={handleChange}
-                            placeholder="you@company.com"
-                            required
-                        />
-                        <input
-                            className="field-input"
-                            type="text"
-                            name="company"
-                            value={form.company}
-                            onChange={handleChange}
-                            placeholder="Company / university (optional)"
-                        />
-                        <textarea
-                            className="field-input"
-                            name="message"
-                            value={form.message}
-                            onChange={handleChange}
-                            rows={6}
-                            placeholder="What are you working on?"
-                            required
-                        />
-                        <button type="submit" disabled={loading} className="btn-primary justify-center mt-1">
-                            {loading ? 'Sending…' : 'Send message →'}
+            <section data-section="contact-main">
+                <form className="blue" onSubmit={handleSubmit}>
+                    {fields.map(({ label, as: Field = 'input', ...field }) => (
+                        <label key={field.name} className="row">
+                            <span className="row-name">{label}</span>
+                            <span className="row-about">
+                                <Field className="field" value={form[field.name]} onChange={handleChange} {...field} />
+                            </span>
+                        </label>
+                    ))}
+                    <div className="row">
+                        <button type="submit" className="button" disabled={loading}>
+                            {loading ? 'Sending…' : 'Send message'}
                         </button>
-                    </form>
-                </div>
+                        <div className="row-about">
+                            {!answer && <p>I usually reply within a day.</p>}
+                            {answer === 'sent' && (
+                                <p role="alert" tabIndex={-1} ref={takeFocus}>
+                                    Message sent. <br />
+                                    I usually reply within a day.
+                                </p>
+                            )}
+                            {answer === 'failed' && (
+                                <p role="alert" tabIndex={-1} ref={takeFocus}>
+                                    <strong className="text-alarm">Sending failed.</strong> Email me directly at{' '}
+                                    <a href={`mailto:${email}`}>{email}</a>.
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                </form>
             </section>
-
-            <Footer link={{ href: '/projects', label: 'See the projects →' }} />
         </>
     );
 };

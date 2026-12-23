@@ -1,12 +1,5 @@
-export const hud = [
-    { label: 'Status', value: 'Open · Jan 2027' },
-    { label: 'Location', value: 'Izmir, TR / remote' },
-    { label: 'Focus', value: 'Backend · MLOps' },
-];
-
-// Single source of truth for tech-name -> logo (slug of the file under public/assets/icons/<slug>.svg,
-// plus its brand color). Any project `stack` or `logos` entry whose name matches a key here gets
-// rendered with its logo everywhere via <TechBadge>; names with no entry just render as plain text.
+// Tech name -> logo (slug of the file under public/assets/icons/<slug>.svg, plus its brand color).
+// No page shows logos at the moment; a project's `stack` and `logos` entries use the names listed here.
 // Colors are each brand's official mark per Simple Icons, except Express/Anthropic/SQLite, whose
 // official hex is near-black or too dark to read on this site's dark background — lightened for legibility —
 // and Rust, whose official mark is black: it uses the Rust orange GitHub shows for the language.
@@ -191,65 +184,84 @@ export const projects = [
 ];
 
 export const education = {
-    period: 'SEP 2024 — CURRENT',
+    period: 'Since September 2024',
     org: 'Yaşar University, Izmir',
-    role: 'B.Sc. Software Engineering — GPA 3.45 / 4.00',
-    notes: 'Currently a 3rd-year undergraduate — expected graduation June 2028.',
+    role: 'B.Sc. Software Engineering',
+    notes: 'GPA 3.45 / 4.00. Third year, expected to graduate in June 2028.',
 };
 
+// `verifyUrl` is the page of the issuer; a certificate that has one opens it. `verifyText` is what that
+// page says only while the certificate is there (it answers 200 either way). `checkUrl` is looked at
+// instead by scripts/check-certificates.mjs when the page itself turns robots away.
 export const certificates = [
-    { id: 'nasa-space-apps-2026', title: 'Galactic Problem Solver — NASA Space Apps Challenge 2026', org: 'NASA Space Apps Challenge', date: 'NOV 2026', image: '/assets/certificates/nasa-space-apps-2026.webp' },
-    { id: 'gdg-core-team', title: 'Core Team Member — GDG on Campus Yaşar University', org: 'Google Developer Group on Campus', date: 'OCT 2026', image: '/assets/certificates/gdg-core-team.webp' },
-    { id: 'teknofest-2026-finalist', title: 'TEKNOFEST 2026 Savaşan İHA Competition — Finalist', org: 'TEKNOFEST · Ministry of Industry and Technology', date: 'NOV 2026', image: '/assets/certificates/teknofest-2026-finalist.webp', verifyUrl: 'https://drdogrulama.sanayi.gov.tr/tr/verify/22746121644852/' },
-    { id: 'teknofest-2026', title: 'TEKNOFEST 2026 Savaşan İHA Competition — Participation', org: 'T3 Foundation', date: 'SEP — OCT 2026', image: '/assets/certificates/Savasan IHA.jpeg' },
-    { id: 'yasar-efes', title: 'EFES-2026 Defense Project Contest', org: 'Yaşar University — Rectorate letter', date: 'JUN 2026', image: '/assets/certificates/yasar-university-efes.jpg' },
-    { id: 'ai4purpose', title: 'AI4Purpose Hackathon', org: 'Interreg NEXT MED · İzmir Katip Çelebi University', date: 'JAN — FEB 2026', image: '/assets/certificates/ai4purpose-hackathon.png' },
-    { id: 'thm-ethical-hacking', title: 'Ethical Hacking Foundations', org: 'TryHackMe', date: 'JUL 2025', image: '/assets/certificates/thm-ethical-hacking.png' },
-    { id: 'matlab-onramp', title: 'MATLAB Onramp', org: 'MathWorks', date: '2025', image: '/assets/certificates/matlab-onramp.png' },
-    { id: 'matlab-vectors', title: 'Calculations with Vectors and Matrices', org: 'MathWorks', date: '2025', image: '/assets/certificates/matlab-vectors.png' },
+    { id: 'nasa-space-apps-2026', title: 'Galactic Problem Solver, NASA Space Apps Challenge 2026', org: 'NASA Space Apps Challenge', date: 'November 2026', image: '/assets/certificates/nasa-space-apps-2026.webp', thumb: '/assets/certificates/thumbs/nasa-space-apps-2026.webp' },
+    { id: 'gdg-core-team', title: 'Core Team Member, GDG on Campus Yaşar University', org: 'Google Developer Group on Campus', date: 'October 2026', image: '/assets/certificates/gdg-core-team.webp', thumb: '/assets/certificates/thumbs/gdg-core-team.webp' },
+    { id: 'gdg-ai-talks-2026', title: 'AI Talks’26, Participation', org: 'GDG on Campus Yaşar University', date: 'December 2026', image: '/assets/certificates/gdg-ai-talks-2026.webp', thumb: '/assets/certificates/thumbs/gdg-ai-talks-2026.webp', verifyUrl: 'https://verified.sertifier.com/en/verify/38984415295371/', verifyText: 'Talks\'26 Katılımcı' },
+    { id: 'teknofest-2026-finalist', title: 'TEKNOFEST 2026 Savaşan İHA Competition, Finalist', org: 'TEKNOFEST, Ministry of Industry and Technology', date: 'November 2026', image: '/assets/certificates/teknofest-2026-finalist.webp', thumb: '/assets/certificates/thumbs/teknofest-2026-finalist.webp', verifyUrl: 'https://drdogrulama.sanayi.gov.tr/en/verify/22746121644852/', verifyText: 'TEKNOFEST BAŞARI' },
+    { id: 'teknofest-2026', title: 'TEKNOFEST 2026 Savaşan İHA Competition, Participation', org: 'T3 Foundation', date: 'September to October 2026', image: '/assets/certificates/teknofest-2026-participation.webp', thumb: '/assets/certificates/thumbs/teknofest-2026-participation.webp' },
+    { id: 'yasar-efes', title: 'EFES-2026 Defense Project Contest', org: 'Yaşar University, Rectorate letter', date: 'June 2026', image: '/assets/certificates/yasar-university-efes.jpg', thumb: '/assets/certificates/thumbs/yasar-university-efes.webp' },
+    { id: 'ai4purpose', title: 'AI4Purpose Hackathon', org: 'Interreg NEXT MED, İzmir Katip Çelebi University', date: 'January to February 2026', image: '/assets/certificates/ai4purpose-hackathon.png', thumb: '/assets/certificates/thumbs/ai4purpose-hackathon.webp' },
+    { id: 'thm-ethical-hacking', title: 'Pre Security Learning Path', org: 'TryHackMe', date: 'July 2025', image: '/assets/certificates/thm-ethical-hacking.png', thumb: '/assets/certificates/thumbs/thm-ethical-hacking.webp', verifyUrl: 'https://tryhackme.com/certificate/THM-IDRVLVUPR6', checkUrl: 'https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-IDRVLVUPR6.pdf' },
+    { id: 'matlab-onramp', title: 'MATLAB Onramp', org: 'MathWorks', date: '2025', image: '/assets/certificates/matlab-onramp.png', thumb: '/assets/certificates/thumbs/matlab-onramp.webp' },
+    { id: 'matlab-vectors', title: 'Calculations with Vectors and Matrices', org: 'MathWorks', date: '2025', image: '/assets/certificates/matlab-vectors.png', thumb: '/assets/certificates/thumbs/matlab-vectors.webp' },
+    { id: 'gdg-dijital-gelecek', title: 'Digital Future: Artificial Intelligence, Participation', org: 'GDG on Campus Yaşar University', date: 'December 2024', image: '/assets/certificates/gdg-dijital-gelecek.webp', thumb: '/assets/certificates/thumbs/gdg-dijital-gelecek.webp', verifyUrl: 'https://verified.sertifier.com/en/verify/34449729588588/', verifyText: 'Dijital Gelecek' },
 ];
 
 export const experience = [
     {
+        id: 4,
+        period: 'Since September 2026',
+        org: 'GDG on Campus Yaşar University',
+        role: 'Core Team, Software',
+        notes: ['Member of the software team in the university’s Google developer community.'],
+    },
+    {
+        id: 3,
+        period: 'Since September 2026',
+        org: 'HSD Yaşar University',
+        role: 'Core Team, Technical',
+        notes: ['Member of the technical team in the university’s Huawei student developer community.'],
+    },
+    {
         id: 1,
-        period: 'DEC 2025 — AUG 2026',
+        period: 'December 2025 to August 2026',
         org: 'Yaşar-Anafarta UAV Team',
-        role: 'Autonomous Systems & Software Developer',
+        role: 'Software Developer',
         notes: [
-            'Autonomous kamikaze mission logic — takeoff, navigation, and vision-guided terminal dives onto ground targets — over ArduPilot and MAVLink.',
-            'Object-detection pipelines supporting target acquisition in high-altitude aerial imagery — YOLO v8/v11, SAHI, pinhole camera models.',
-            'Low-latency video and hardware acceleration on Raspberry Pi with GStreamer; Docker + Portainer for the ground station.',
-            'Gazebo and ArduPilot SITL simulation of the mission before real flights — and a written account of where the simulated V-tail plane differs from the real H-tail one.',
+            'Wrote the software that lets the team’s drone take off, fly its mission and dive at a ground target on its own, using autopilot tools (ArduPilot, MAVLink).',
+            'Worked on how the drone spots targets with its camera from high up, using computer vision (YOLO).',
+            'Tested the mission in a flight simulator (Gazebo, ArduPilot SITL) before the real flights.',
         ],
     },
     {
         id: 2,
-        period: 'JAN 2025 — OCT 2025',
+        period: 'January to October 2025',
         org: 'CLB Automation',
-        role: 'Software Developer — Intern / Prototype',
+        role: 'Software Engineering Intern',
         notes: [
-            'Built a computer-vision prototype (OpenCV, YOLO) that flags defects in a press machine\'s camera footage and alerts the operator, trained on footage supplied by the company.',
+            'Built a prototype that finds defects in a press machine’s camera footage, using computer vision (OpenCV, YOLO) trained on footage from the company.',
         ],
     },
 ];
 
 export const instruments = [
     {
-        group: 'Languages',
-        items: ['Python', 'TypeScript', 'JavaScript / React', 'Rust', 'C++', 'Bash', 'C', 'Java', 'SQL'],
+        group: 'Programming languages',
+        items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C', 'C++', 'Rust', 'SQL'],
     },
     {
-        group: 'AI Stack',
-        items: ['OpenCV', 'YOLO', 'NumPy', 'pandas', 'LoRA fine-tuning', 'MLflow'],
+        group: 'Areas I have worked in',
+        items: ['Computer vision', 'Machine learning', 'MLOps', 'Web applications', 'Autonomous drones'],
     },
     {
-        group: 'Systems & Ops',
-        items: ['Linux', 'Docker · Portainer', 'Raspberry Pi','Nvidia Jetson','Gazebo · Simulation', 'GStreamer', 'Git'],
+        group: 'Everyday tools',
+        items: ['Linux', 'Git', 'Docker'],
     },
 ];
 
-export const socials = [
+export const email = 'osmansahinguler@gmail.com';
+
+export const profiles = [
     { name: 'GitHub', href: 'https://github.com/HawkOsm' },
     { name: 'LinkedIn', href: 'https://www.linkedin.com/in/osman-sahin-guler/' },
-    { name: 'Email', href: 'mailto:osmansahinguler@gmail.com' },
 ];

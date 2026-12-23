@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { trackPageview } from './lib/track.js';
 
 const RouterContext = createContext(null);
@@ -18,10 +19,10 @@ export const RouterProvider = ({ children }) => {
         if (location.hash) {
             const id = location.hash.slice(1);
             requestAnimationFrame(() => {
-                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.getElementById(id)?.scrollIntoView({ block: 'start' });
             });
         } else {
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, behavior: 'instant' });
         }
     }, [location]);
 
@@ -32,7 +33,11 @@ export const RouterProvider = ({ children }) => {
     const navigate = (href) => {
         const url = new URL(href, window.location.origin);
         window.history.pushState({}, '', url.pathname + url.hash);
-        setLocation({ pathname: url.pathname, hash: url.hash });
+        const show = () => flushSync(() => setLocation({ pathname: url.pathname, hash: url.hash }));
+        // the wipe is in index.css, under view-transition
+        const wipe = document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (wipe) document.startViewTransition(show).ready.catch(() => {}); // a hidden tab skips it
+        else show();
     };
 
     return <RouterContext.Provider value={{ location, navigate }}>{children}</RouterContext.Provider>;
@@ -49,6 +54,7 @@ export const Link = ({ href, className, children, onClick, ...rest }) => {
     const handleClick = (e) => {
         onClick?.(e);
         if (!isInternal || e.defaultPrevented) return;
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return; // opens a new tab or window
         e.preventDefault();
         navigate(href);
     };

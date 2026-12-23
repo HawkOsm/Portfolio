@@ -1,32 +1,56 @@
+import Logo from '../components/Logo.jsx';
+import Profiles from '../components/Profiles.jsx';
+import { email } from '../constants/index.js';
 import { Link } from '../router.jsx';
-import { socials } from '../constants/index.js';
 
-// Home shows the social row; every other page shows one contextual link instead
-// (see each page's own <Footer link={{...}} />).
-const Footer = ({ link }) => (
-    <footer className="border-t border-line">
-        <div className="container-site py-[22px] flex flex-wrap justify-between items-center gap-5 text-xs text-faint">
-            <span>© 2026 Osman Şahin Güler</span>
-            {link ? (
-                <Link href={link.href} className="text-[13px] text-muted hover:text-accent transition-colors">
-                    {link.label}
-                </Link>
-            ) : (
-                <div className="flex gap-[22px] items-center flex-wrap">
-                    {socials.map(({ name, href }) => (
-                        <a
-                            key={name}
-                            href={href}
-                            target={href.startsWith('http') ? '_blank' : undefined}
-                            rel="noopener noreferrer"
-                            className="text-[13px] text-muted hover:text-accent transition-colors"
-                        >
-                            {name}
-                        </a>
-                    ))}
+const lists = [
+    {
+        title: 'Pages',
+        links: [
+            ['Home', '/'],
+            ['About', '/about'],
+            ['Projects', '/projects'],
+            ['Contact', '/contact'],
+        ],
+    },
+    {
+        title: 'About me',
+        links: [
+            ['Education', '/about#education'],
+            ['Experience', '/about#experience'],
+            ['Skills', '/about#skills'],
+            ['Certificates', '/about#certificates'],
+        ],
+    },
+];
+
+const Footer = () => (
+    <footer className="site-footer broken-edge">
+        <p>Hiring, or curious how something works? Write to me.</p>
+        <a href={`mailto:${email}`} className="site-footer-email">
+            <Logo name="Email" />
+            <span>{email}</span>
+        </a>
+        <nav className="site-footer-lists" aria-label="Footer">
+            {lists.map(({ title, links }) => (
+                <div key={title}>
+                    <h2>{title}</h2>
+                    <ul>
+                        {links.map(([name, href]) => (
+                            <li key={href}>
+                                <Link href={href}>{name}</Link>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
-            )}
-        </div>
+            ))}
+            <div>
+                <h2>Find me on</h2>
+                <div className="logos">
+                    <Profiles />
+                </div>
+            </div>
+        </nav>
     </footer>
 );
 
