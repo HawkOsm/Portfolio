@@ -2,13 +2,13 @@
 
 # osmansahinguler.vercel.app
 
-**Personal portfolio of Osman Şahin Güler** — Software Engineering student at Yaşar University — Backend & MLOps.
+**Personal portfolio of Osman Şahin Güler** — Software Engineering student at Yaşar University.
 
-[![Live site](https://img.shields.io/badge/live-osmansahinguler.vercel.app-5EE6C4?style=flat-square&labelColor=0C0D0E)](https://osmansahinguler.vercel.app)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=0C0D0E)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white&labelColor=0C0D0E)](https://vite.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=0C0D0E)](https://tailwindcss.com)
-[![License: MIT](https://img.shields.io/badge/code-MIT-9A9EA3?style=flat-square&labelColor=0C0D0E)](LICENSE)
+[![Live site](https://img.shields.io/badge/live-osmansahinguler.vercel.app-0D318C?style=flat-square&labelColor=0B0B0B)](https://osmansahinguler.vercel.app)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=0B0B0B)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white&labelColor=0B0B0B)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=0B0B0B)](https://tailwindcss.com)
+[![License: MIT](https://img.shields.io/badge/code-MIT-9A9EA3?style=flat-square&labelColor=0B0B0B)](LICENSE)
 
 </div>
 
@@ -18,23 +18,28 @@
 
 ## About
 
-A dark, detection-HUD identity built from scratch — no template, no UI kit. The site covers
-my projects (autonomous UAV, Linux tooling, a project-management platform, an error logger,
-an RSVP reader), education, experience and certificates, with a contact form
-that needs no backend.
+The design comes from one sentence on the About page: "Curious how things work, and why they
+break." My portrait is drawn as thousands of small tiles that come apart when you move the mouse
+over them or scroll away, and the same tiles return on every page. It is built from scratch, with no
+template and no UI kit. The site covers my projects (autonomous UAV, Linux tooling, a
+project-management platform, an error logger, an RSVP reader), education, experience and
+certificates, with a contact form that needs no backend.
 
 **Live:** [osmansahinguler.vercel.app](https://osmansahinguler.vercel.app)
 
 ## Features
 
-- **Four routes** — Home, About, Projects, Contact — on a small custom history-API router
-  (`src/router.jsx`), no routing library. Project rows deep-link into `/projects#<id>`.
-- **Hero** with a canvas "digital rain" backdrop, a HUD status line and a live stats strip.
-  A wheel tick past the hero glides to the next section; trackpad and touch scrolling are untouched.
-- **Scroll-reveal motion** via a small `IntersectionObserver` hook. Everything respects
-  `prefers-reduced-motion` (rain pauses, hero snap is disabled).
-- **Certificates gallery** and project case studies (problem / what was built / stack).
-- **Contact form** via EmailJS; without keys it degrades gracefully and shows the direct email address.
+- **Four routes** (Home, About, Projects, Contact) on a small custom history-API router
+  (`src/router.jsx`), no routing library. The next page runs in over the old one, tiles first, in browsers
+  with view transitions. A link to `/projects#<id>` lands on that project.
+- **Projects** are plain links to their GitHub repositories, with no pop-up in between.
+- **The portrait** is a normal picture that hand-written WebGL replaces with tiles
+  (`src/lib/takeApart.js`). It stays a whole picture with `prefers-reduced-motion`, without WebGL
+  and on devices too slow to draw the tiles.
+- **Emblems:** every project gets its own sign, drawn from its id (`src/components/Emblem.jsx`).
+- **Certificates** are a gallery on the About page. One with an official page opens it; the others open in a viewer.
+  A weekly workflow checks that the official pages are still there.
+- **Contact form** via EmailJS. The result appears beside the button. If sending fails, the message gives my email address.
 - **Privacy-friendly analytics** — cookieless click and scroll tracking into my own Neon
   database, off for Do Not Track and `?notrack` (see [Analytics](#analytics)).
 - **No heavy dependencies** — no router, animation or canvas library.
@@ -72,8 +77,9 @@ npm run dev        # http://localhost:5173
 | `npm test` | Vitest, single run |
 | `npm run stats` | Print click, scroll and bounce stats from the analytics database |
 
-**Environment variables** — the contact form needs three EmailJS keys. Copy `.env.example`
-to `.env.local` and fill them in. `DATABASE_URL` is only needed locally for `npm run stats`
+**Environment variables** — the contact form works without any: its EmailJS ids are in
+`src/pages/Contact.jsx`. To send through another account, copy `.env.example` to `.env.local` and
+fill in the three keys. `DATABASE_URL` is only needed locally for `npm run stats`
 (see [Analytics](#analytics)).
 
 ## Project structure
@@ -84,42 +90,60 @@ api/
 └── _lib/           validate.js — shape and length checks for incoming batches
 src/
 ├── pages/          Home, About, Projects, Contact — one file per route
-├── sections/       AnnouncementBar, Navbar, Footer — shared across every page
-├── components/     MatrixRain, Reveal, Alert, TechBadge
-├── constants/      All site content in one file
-├── hooks/          useInView, useAlert, useHeroSnap
-├── lib/            track.js — client-side analytics (batching, sendBeacon)
-├── test/           Vitest setup, the contact-form test and the analytics tests
+├── sections/       Navbar, Footer — shared across every page
+├── components/     Portrait, Emblem, Logo, OutSign, ProjectRow, Profiles, CertificateOverlay
+├── constants/      Most of the site content, in one file
+├── lib/            takeApart.js (portrait tiles), track.js (client-side analytics)
+├── test/           Vitest setup and tests: pages, portrait, router, contact form, analytics
+├── App.jsx         Puts the header and the footer around every page
+├── index.css       Design tokens and styles
+├── main.jsx        Entry point
 └── router.jsx      History-API router (Link, useRouter, RouterProvider)
-scripts/            content-refresh.mjs (monthly workflow), stats.mjs + stats-lib.mjs (`npm run stats`), schema.sql
+scripts/            content-refresh.mjs (monthly workflow), check-certificates.mjs (weekly workflow),
+                    stats.mjs + stats-lib.mjs (`npm run stats`), schema.sql
 public/assets/      Icons, project images, certificates, portrait
 ```
 
 ## Editing content
 
-All copy lives in `src/constants/index.js` — projects, experience, education, certificates,
-socials, HUD values. Edit it without touching components.
+The projects, experience, education, certificates, skills (`instruments`), email address and
+profiles live in `src/constants/index.js`. The sentences that belong to one page are in that page's file in
+`src/pages/`.
 
-- **Tech logos** are mapped once in `techIcons` (files under `public/assets/icons/`); any
-  project `stack` / `logos` entry that matches renders with its logo.
-- A project's optional `todo` list renders a dashed "TODO — fill in" box on the Projects
-  page for numbers and media only the author can supply. An empty list hides it.
+- A project shows its `title` (the part before " — "), its `tag`, its `short` sentence and its
+  `link`. The order of the list is the order on the Projects page.
+- Home shows the two projects whose ids are at the top of `src/pages/Home.jsx`.
+- A certificate needs its full `image` and a small `thumb`, 760 px wide:
+  `magick big.png -resize 760x -quality 74 thumbs/name.webp`.
+- With a `verifyUrl` it opens that page instead of the viewer. Add `verifyText`, words the page shows
+  only while the certificate is there: these sites answer 200 even for a certificate they do not have.
+  `node scripts/check-certificates.mjs` opens every link; GitHub runs it every Monday
+  (`.github/workflows/check-certificates.yml`) and emails you when one fails.
+- The other project fields (`num`, `role`, `body`, `problem`, `built`, `sections`, `stack`, `logos`,
+  `image`, `video`, `todo`) and `techIcons` are still in the file, but no page shows them.
 
 ## Design system
 
+The two colours are the two lights on the face: blue and coral, on a night-blue ground. Sections
+have flat colours and break off in tiles at their upper edge (`.broken-edge`). Anything you point at
+answers with tiles.
+
+The tokens are in `@theme` in `src/index.css`:
+
 | Token | Value | Role |
 |---|---|---|
-| Ink | `#0C0D0E` | Background |
-| Panel | `#141517` | Raised surfaces (contact card) |
-| Line / Border | `#1D1F22` / `#2A2B2F` | Hairlines / component borders |
-| Paper | `#ECEEF0` | Headings |
-| Body / Muted / Faint | `#C3C6CA` / `#9A9EA3` / `#6B6F74` | Body copy → secondary → labels |
-| Accent / Accent hover | `#5EE6C4` / `#7AF0D3` | Mint — CTAs, links, highlights |
-| Warn | `#E4572E` | "TODO — fill in" callouts |
+| `--color-ground` | `#080b1f` | Page background, and text on light colours |
+| `--color-blue` | `#2440ee` | Blue sections |
+| `--color-coral` | `#ff7a4d` | Titles, the footer and anything pointed at |
+| `--color-ice` | `#e3ebff` | The light section on About |
+| `--color-text` | `#f1f4ff` | Text |
+| `--color-soft` | `#bac5ee` | Quieter text |
+| `--color-alarm` | `#ffd0bd` | "Sending failed" in the contact form |
+| `--font-sans` | `"Commissioner", "Segoe UI", sans-serif` | All text |
+| `--breakpoint-md` | `54rem` | Narrower screens get the phone layout |
 
-**Type:** [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) (display) ·
-[Inter](https://fonts.google.com/specimen/Inter) (body) ·
-[Spline Sans Mono](https://fonts.google.com/specimen/Spline+Sans+Mono) (HUD labels)
+**Type:** [Commissioner](https://fonts.google.com/specimen/Commissioner) from Google Fonts. Titles
+turn up its flare axes (`FLAR`, `VOLM`), which gives the letters their widening ends.
 
 ## Analytics
 
@@ -167,7 +191,7 @@ end to end on a Vercel deployment.
 ## Deployment & automation
 
 - **Vercel** — pushes to `main` deploy automatically (`npm run build`, output `dist/`, SPA
-  rewrite in `vercel.json`). Set the EmailJS variables in the Vercel project settings.
+  rewrite in `vercel.json`). The EmailJS variables are optional there too.
 - **Dependabot** — monthly grouped dependency updates (`.github/dependabot.yml`).
 - **Content refresh** — on the 1st of each month `.github/workflows/content-refresh.yml`
   runs `scripts/content-refresh.mjs`, which asks GitHub Models whether the text in
