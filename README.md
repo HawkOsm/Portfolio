@@ -119,6 +119,8 @@ profiles live in `src/constants/index.js`. The sentences that belong to one page
   only while the certificate is there: these sites answer 200 even for a certificate they do not have.
   `node scripts/check-certificates.mjs` opens every link; GitHub runs it every Monday
   (`.github/workflows/check-certificates.yml`) and emails you when one fails.
+  The ministry's site (TEKNOFEST) does not answer GitHub, which is abroad (`closedAbroad`): run the script at
+  home for it. Such a certificate opens in the viewer, which has the link to the official page.
 - The other project fields (`num`, `role`, `body`, `problem`, `built`, `sections`, `stack`, `logos`,
   `image`, `video`, `todo`) and `techIcons` are still in the file, but no page shows them.
 

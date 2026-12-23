@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { certificates } from '../constants/index.js';
-import { problemWith } from '../../scripts/check-certificates.mjs';
+import { NOT_CHECKED, problemWith } from '../../scripts/check-certificates.mjs';
 
 // A small certificate site: it answers 200 even for a certificate it does not know, like the real ones.
 const pages = {
@@ -20,15 +20,19 @@ let site;
 beforeAll(async () => {
     server = createServer((req, res) => {
         visits[req.url] = (visits[req.url] ?? 0) + 1;
+        if (req.url === '/silent') return;
         const [status, body] = req.url === '/hiccup' && visits[req.url] > 1 ? pages['/known'] : (pages[req.url] ?? [503, '']);
         res.writeHead(status).end(body);
     });
     await new Promise((done) => server.listen(0, '127.0.0.1', done));
     site = `http://127.0.0.1:${server.address().port}`;
 });
-afterAll(() => server.close());
+afterAll(() => {
+    server.closeAllConnections();
+    server.close();
+});
 
-const check = (path, rest) => problemWith({ verifyUrl: site + path, verifyText: "AI Talks'26", ...rest }, { pause: 1 });
+const check = (path, rest) => problemWith({ verifyUrl: site + path, verifyText: "AI Talks'26", ...rest }, { pause: 1, limit: 200 });
 
 describe('Certificate link check', () => {
     it('finds nothing wrong with a page that shows the certificate', async () => {
@@ -50,6 +54,26 @@ describe('Certificate link check', () => {
         const problem = await problemWith({ verifyUrl: 'http://127.0.0.1:1/', verifyText: 'x' }, { pause: 1 });
 
         expect(problem).toMatch(/could not be reached/);
+    });
+
+    it('reports a site that never answers', async () => {
+        expect(await check('/silent')).toMatch(/could not be reached/);
+    });
+
+    describe('for a site that is closed to other countries', () => {
+        it('says that it could not look, when the site never answers', async () => {
+            expect(await check('/silent', { closedAbroad: true })).toBe(NOT_CHECKED);
+        });
+
+        it.each(['/gone', '/unknown'])('still reports %s', async (path) => {
+            expect(await check(path, { closedAbroad: true })).toContain(site);
+        });
+
+        it('still reports an address that refuses or does not exist', async () => {
+            const cert = { verifyUrl: 'http://127.0.0.1:1/', closedAbroad: true };
+
+            expect(await problemWith(cert, { pause: 1 })).toMatch(/could not be reached/);
+        });
     });
 
     it('tries again before it reports a problem', async () => {

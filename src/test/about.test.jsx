@@ -38,11 +38,14 @@ describe('About page', () => {
 });
 
 describe('Certificates', () => {
-    const verifiable = certificates.filter(({ verifyUrl }) => verifyUrl);
-    const plain = certificates.filter(({ verifyUrl }) => !verifyUrl);
+    const opensPage = ({ verifyUrl, closedAbroad }) => Boolean(verifyUrl && !closedAbroad);
+    const verifiable = certificates.filter(opensPage);
+    const plain = certificates.filter((cert) => !opensPage(cert));
+    const closedAbroad = plain.filter(({ verifyUrl }) => verifyUrl);
 
-    const rowOf = ({ title, org, date, verifyUrl }) =>
-        verifyUrl
+    const rowOf = (cert) => rowNamedAs(cert, opensPage(cert));
+    const rowNamedAs = ({ title, org, date }, isLink) =>
+        isLink
             ? screen.getByRole('link', { name: `${title} ${org}, ${date} Opens the certificate in a new tab` })
             : screen.getByRole('button', { name: `${title} ${org}, ${date}` });
     const viewer = () => screen.queryByRole('dialog');
@@ -75,6 +78,35 @@ describe('Certificates', () => {
         expect(link).toHaveAttribute('target', '_blank');
         expect(link.getAttribute('rel')).toContain('noopener');
         expect(viewer()).not.toBeInTheDocument();
+    });
+
+    it.each(closedAbroad)('shows "$title" first, with a link to its page, which visitors abroad may not reach', async (cert) => {
+        await userEvent.click(rowOf(cert));
+        const link = within(viewer()).getByRole('link', { name: /official page/i });
+
+        expect(link).toHaveAttribute('href', cert.verifyUrl);
+        expect(link).toHaveAttribute('target', '_blank');
+        expect(link.getAttribute('rel')).toContain('noopener');
+    });
+
+    it('has no link in the viewer when there is no official page', async () => {
+        await userEvent.click(rowOf(plain.find(({ verifyUrl }) => !verifyUrl)));
+
+        expect(within(viewer()).queryByRole('link')).not.toBeInTheDocument();
+    });
+
+    it('moves the keyboard between Close and the link, and never out of the viewer', async () => {
+        await userEvent.click(rowOf(closedAbroad[0]));
+        const close = within(viewer()).getByRole('button', { name: 'Close' });
+        const link = within(viewer()).getByRole('link');
+        close.focus();
+
+        await userEvent.tab();
+        expect(link).toHaveFocus();
+        await userEvent.tab();
+        expect(close).toHaveFocus();
+        await userEvent.tab({ shift: true });
+        expect(link).toHaveFocus();
     });
 
     it('goes away with its picture when it is closed', async () => {

@@ -192,12 +192,13 @@ export const education = {
 
 // `verifyUrl` is the page of the issuer; a certificate that has one opens it. `verifyText` is what that
 // page says only while the certificate is there (it answers 200 either way). `checkUrl` is looked at
-// instead by scripts/check-certificates.mjs when the page itself turns robots away.
+// instead by scripts/check-certificates.mjs when the page itself turns robots away. `closedAbroad`: the
+// site does not answer from other countries, so GitHub cannot check it; run the script at home for that.
 export const certificates = [
     { id: 'nasa-space-apps-2026', title: 'Galactic Problem Solver, NASA Space Apps Challenge 2026', org: 'NASA Space Apps Challenge', date: 'November 2026', image: '/assets/certificates/nasa-space-apps-2026.webp', thumb: '/assets/certificates/thumbs/nasa-space-apps-2026.webp' },
     { id: 'gdg-core-team', title: 'Core Team Member, GDG on Campus Yaşar University', org: 'Google Developer Group on Campus', date: 'October 2026', image: '/assets/certificates/gdg-core-team.webp', thumb: '/assets/certificates/thumbs/gdg-core-team.webp' },
     { id: 'gdg-ai-talks-2026', title: 'AI Talks’26, Participation', org: 'GDG on Campus Yaşar University', date: 'December 2026', image: '/assets/certificates/gdg-ai-talks-2026.webp', thumb: '/assets/certificates/thumbs/gdg-ai-talks-2026.webp', verifyUrl: 'https://verified.sertifier.com/en/verify/38984415295371/', verifyText: 'Talks\'26 Katılımcı' },
-    { id: 'teknofest-2026-finalist', title: 'TEKNOFEST 2026 Savaşan İHA Competition, Finalist', org: 'TEKNOFEST, Ministry of Industry and Technology', date: 'November 2026', image: '/assets/certificates/teknofest-2026-finalist.webp', thumb: '/assets/certificates/thumbs/teknofest-2026-finalist.webp', verifyUrl: 'https://drdogrulama.sanayi.gov.tr/en/verify/22746121644852/', verifyText: 'TEKNOFEST BAŞARI' },
+    { id: 'teknofest-2026-finalist', title: 'TEKNOFEST 2026 Savaşan İHA Competition, Finalist', org: 'TEKNOFEST, Ministry of Industry and Technology', date: 'November 2026', image: '/assets/certificates/teknofest-2026-finalist.webp', thumb: '/assets/certificates/thumbs/teknofest-2026-finalist.webp', verifyUrl: 'https://drdogrulama.sanayi.gov.tr/en/verify/22746121644852/', verifyText: 'TEKNOFEST BAŞARI', closedAbroad: true },
     { id: 'teknofest-2026', title: 'TEKNOFEST 2026 Savaşan İHA Competition, Participation', org: 'T3 Foundation', date: 'September to October 2026', image: '/assets/certificates/teknofest-2026-participation.webp', thumb: '/assets/certificates/thumbs/teknofest-2026-participation.webp' },
     { id: 'yasar-efes', title: 'EFES-2026 Defense Project Contest', org: 'Yaşar University, Rectorate letter', date: 'June 2026', image: '/assets/certificates/yasar-university-efes.jpg', thumb: '/assets/certificates/thumbs/yasar-university-efes.webp' },
     { id: 'ai4purpose', title: 'AI4Purpose Hackathon', org: 'Interreg NEXT MED, İzmir Katip Çelebi University', date: 'January to February 2026', image: '/assets/certificates/ai4purpose-hackathon.png', thumb: '/assets/certificates/thumbs/ai4purpose-hackathon.webp' },

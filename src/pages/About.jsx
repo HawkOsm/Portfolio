@@ -14,7 +14,8 @@ const Row = ({ name, children }) => (
     </div>
 );
 
-// A certificate opens its official page, or its picture when the issuer has no page for it.
+// A certificate opens its official page. It opens its picture when the issuer has no page for it, or
+// when visitors from other countries may not reach that page: the viewer has the link then.
 const Certificate = ({ cert, onOpen }) => {
     const shared = { className: 'certificate', 'data-track': `cert:${cert.title}` };
     const content = (
@@ -29,7 +30,7 @@ const Certificate = ({ cert, onOpen }) => {
         </>
     );
 
-    if (!cert.verifyUrl) {
+    if (!cert.verifyUrl || cert.closedAbroad) {
         return (
             <button type="button" {...shared} onClick={onOpen}>
                 {content}
