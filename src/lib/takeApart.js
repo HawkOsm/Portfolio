@@ -35,10 +35,11 @@ void main() {
   tint = vec4(0.0);
 
   // the part that is coming apart: the back of the head and the shoulder, never the eyes
-  float edge = smoothstep(0.7, 1.0, middle.x + (b - 0.5) * 0.12);
+  float edge = smoothstep(0.66, 0.84, middle.x + (b - 0.5) * 0.12);
   float loose = clamp(edge * 0.62 * open + away * 1.25, 0.0, 1.0);
   bool flies = a < loose;
-  if (tile.w > 0.5) flies = a < edge * 0.5 * open * (1.0 - away);
+  // these are extra copies and leave no hole, so they may start further in
+  if (tile.w > 0.5) flies = a < smoothstep(0.6, 0.9, middle.x + (b - 0.5) * 0.12) * 0.5 * open * (1.0 - away);
 
   if (flies) {
     float life = fract(time * (0.045 + 0.06 * b) + c);

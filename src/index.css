@@ -828,7 +828,8 @@
       left: 57%;
       width: var(--photo);
       height: auto;
-      top: calc(78px + 1.9 * min(21.5vw, 15svh));
+      /* the picture has clear space above the hair, so it starts up among the name's lines */
+      top: calc(78px + 1.9 * min(21.5vw, 15svh) - 0.15 * var(--photo));
       bottom: auto;
     }
     /* the words stand on the chest, which fades into the night there */
